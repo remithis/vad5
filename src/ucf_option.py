@@ -1,0 +1,35 @@
+import argparse
+
+parser = argparse.ArgumentParser(description='VadCLIP')
+parser.add_argument('--seed', default=234, type=int)
+
+parser.add_argument('--embed-dim', default=512, type=int)
+parser.add_argument('--visual-length', default=256, type=int)
+parser.add_argument('--visual-width', default=512, type=int)
+parser.add_argument('--visual-head', default=1, type=int)
+parser.add_argument('--visual-layers', default=2, type=int)
+parser.add_argument('--attn-window', default=8, type=int)
+parser.add_argument('--prompt-prefix', default=10, type=int)
+parser.add_argument('--prompt-postfix', default=10, type=int)
+parser.add_argument('--classes-num', default=14, type=int)
+
+parser.add_argument('--max-epoch', default=10, type=int)
+parser.add_argument('--model-path', default='/home/xuchen/Project/VadCLIP-main/model/model_ucf.pth')
+parser.add_argument('--use-checkpoint', default=False, type=bool)
+parser.add_argument('--checkpoint-path', default='/home/xuchen/Project/VadCLIP-main/model/checkpoint_ucf.pth')
+parser.add_argument('--output-path', default='/home/xuchen/Project/VadCLIP-main/output/ucf_best_record.txt')
+parser.add_argument('--batch-size', default=64, type=int)
+parser.add_argument('--train-list', default='/home/xuchen/Project/VadCLIP-main/list/ucf_train.csv')
+parser.add_argument('--test-list', default='/home/xuchen/Project/VadCLIP-main/list/ucf_test.csv')
+parser.add_argument('--gt-path', default='/home/xuchen/Project/VadCLIP-main/label/gt_ucf.npy')
+parser.add_argument('--gt-segment-path', default='/home/xuchen/Project/VadCLIP-main/label/gt_ucf_segment.npy')
+parser.add_argument('--gt-label-path', default='/home/xuchen/Project/VadCLIP-main/label/gt_ucf_label.npy')
+
+parser.add_argument('--lr', default=2e-5)
+parser.add_argument('--scheduler-rate', default=0.1)
+parser.add_argument('--scheduler-milestones', default=[4, 8])
+
+# ProText 核心超参数
+parser.add_argument('--prompt-depth', default=9, type=int) # 注入深度，推荐为9 [cite: 240, 388]
+parser.add_argument('--n-ctx', default=16, type=int)       # 提示词长度，推荐为16 [cite: 387]
+parser.add_argument('--loss-mapping-weight', default=10.0, type=float) # 映射损失权重
